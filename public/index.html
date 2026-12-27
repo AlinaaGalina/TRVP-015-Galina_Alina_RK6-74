@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <title>Расписание приёмов</title>
+  <script defer src="index.js"></script>
+</head>
+
+<body app-theme="light">
+
+  <header id="tm-app-header">
+    <h1 id="tm-app-name">Расписание приёмов</h1>
+    
+    <div id="tm-app-header-right-block">
+      <div class="user-info">
+        <img src="./images/doctor.avif" alt="User avatar" class="user-avatar" />
+        <span class="user-name">Иванов Иван Иванович</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="tm-app-base">
+    <ol class="tasklists-container" id="list">
+      <li class="tasklist" id="tasklist-last">
+        <button class="add-task-btn" onclick="shiftForm()">Добавить смену</button>
+        <button class="add-task-btn" onclick="catalog()">Процедуры</button>
+      </li>
+    </ol>
+    <template id="shift-template">
+      <li class="tasklist">
+        <h2 class="tasklist-name"></h2>
+        <div class="shift-info">
+          <span></span>
+          <button type="button" class="edit-shift" title="Изменить смену"><img src="./assets/edit.svg" alt="Изменить смену"></button>
+          <button type="button" class="delete-shift" title="Удалить смену"><img src="./assets/delete-button.svg" alt="Удалить смену"></button>
+        </div>
+        <small class="procedures"></small>
+        <ul class="tasks-container">
+          <li class="task">
+            <h3 class="task-name"></h3>
+            <div class="task-controls">
+              <button type="button" class="task-btn move-back">
+                <img src="./assets/left-arrow.svg" alt="В предыдущую смену">
+              </button>
+
+              <button type="button" class="task-btn move-forward">
+                <img src="./assets/right-arrow.svg" alt="В следующую смену">
+              </button>
+
+              <button type="button" class="task-btn edit" title="Выбрать смену для переноса">
+                <img src="./assets/edit.svg" alt="Выбрать смену для переноса">
+              </button>
+
+              <button type="button" class="task-btn delete">
+                <img src="./assets/delete-button.svg" alt="Удалить запись">
+              </button>
+              
+            </div>
+          </li>
+        </ul>
+        <button type="button" class="add-task-btn">
+          Добавить запись
+        </button>
+      </li>
+    </template>
+  </main>
+  <dialog id="modal"><form id="form"><div id="fields"></div><p id="warning" role="alert"></p>
+<section><button type="button" onclick="modal.close()">Закрыть</button><button class="primary" id="submitBtn">Сохранить</button></section></form></dialog>
+</body>
+</html>
